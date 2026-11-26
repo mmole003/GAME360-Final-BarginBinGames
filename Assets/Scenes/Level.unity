@@ -9599,6 +9599,9 @@ PrefabInstance:
     - targetCorrespondingSourceObject: {fileID: 919132149155446097, guid: 9f50d4608db0f58458384667df0c3b6f, type: 3}
       insertIndex: -1
       addedObject: {fileID: 1056780712}
+    - targetCorrespondingSourceObject: {fileID: 919132149155446097, guid: 9f50d4608db0f58458384667df0c3b6f, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 1056780713}
   m_SourcePrefab: {fileID: 100100000, guid: 9f50d4608db0f58458384667df0c3b6f, type: 3}
 --- !u!1 &508380995
 GameObject:
@@ -21877,6 +21880,19 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::PlayerDamageFlash
   flashDuration: 0.15
+--- !u!114 &1056780713
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1056780704}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: d7fe2dcf111d1884ab2a53627d9d46c1, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::AbilityController
+  abilityLibrary: {fileID: 0}
 --- !u!1 &1066146891
 GameObject:
   m_ObjectHideFlags: 0
