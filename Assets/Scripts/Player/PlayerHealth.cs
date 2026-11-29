@@ -28,9 +28,9 @@ public class PlayerHealth : MonoBehaviour
             currentHealth = maxHealth;
 
             OnHealthChanged?.Invoke(currentHealth, maxHealth);
-        
-    }
 
+    }
+    //controls the damage taken by the player, and prevents taking damage if the player is dead
     public void TakeDamage(int damage)
     {
         currentHealth -= damage;
@@ -47,7 +47,19 @@ public class PlayerHealth : MonoBehaviour
             Die();
         }
     }
+    //controls the healing of the player, and prevents healing if the player is dead
+    public void Heal(int amount)
+    {
+        if (IsDead)
+            return;
 
+        currentHealth = Mathf.Clamp(currentHealth + amount, 0, maxHealth);
+
+        OnHealthChanged?.Invoke(currentHealth, maxHealth);
+
+        Debug.Log("Player healed for " + amount);
+    }
+    //obvious, player dies and triggers the game over screen, also sets the IsDead property to true
     void Die()
     {
         IsDead = true;

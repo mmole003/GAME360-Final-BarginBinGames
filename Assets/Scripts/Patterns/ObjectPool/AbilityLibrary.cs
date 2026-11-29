@@ -1,4 +1,3 @@
-
 using UnityEngine;
 
 [CreateAssetMenu(fileName = "New Ability Library", menuName = "Abilities/Ability Library")]

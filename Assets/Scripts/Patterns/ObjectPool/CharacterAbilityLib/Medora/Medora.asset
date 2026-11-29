@@ -14,3 +14,4 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::AbilityLibrary
   abilities:
   - {fileID: 11400000, guid: 69fd2111764dfe54985a82bb95b79fbc, type: 2}
+  - {fileID: 11400000, guid: fef63a31ae8bd244893dc20226687d3f, type: 2}

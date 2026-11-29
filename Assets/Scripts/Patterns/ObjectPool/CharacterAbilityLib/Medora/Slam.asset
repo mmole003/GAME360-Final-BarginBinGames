@@ -12,13 +12,15 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 7882523ce6a736d4a9fd42442e7bf81b, type: 3}
   m_Name: Slam
   m_EditorClassIdentifier: Assembly-CSharp::AbilityData
-  abilityName: 
+  abilityName: Slam
   description: Slam your weapon down, sending a shockwave that deals damage in a
     close range aoe
+  abilityIcon: {fileID: 0}
   abilityType: 0
   damage: 5
   cooldown: 6
   range: 2
   manaCost: 10
+  attackAngle: 360
+  attackRadius: 4
   abilityPrefab: {fileID: 0}
-  abilityIcon: {fileID: 0}

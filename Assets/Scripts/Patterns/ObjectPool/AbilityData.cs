@@ -1,3 +1,4 @@
+
 using UnityEngine;
 
 public enum AbilityType
@@ -5,7 +6,8 @@ public enum AbilityType
     Melee,
     Projectile,
     Healing,
-    AreaOfEffect
+    Buff,
+    Summon
 }
 
 [CreateAssetMenu(fileName = "New Ability", menuName = "Abilities/Ability Data")]
@@ -14,15 +16,22 @@ public class AbilityData : ScriptableObject
     [Header("Ability Information")]
     public string abilityName;
     [TextArea] public string description;
+    public Sprite abilityIcon;
+
+    [Header("Ability Behaviour")]
     public AbilityType abilityType;
 
-    [Header("Ability Stats")]
-    public int damage;
-    public float cooldown;
-    public float range;
-    public float manaCost;
+    [Header("General Settings")]
+    public int damage = 25;
+    public float cooldown = 3f;
+    public float range = 5f;
+    public float manaCost = 0f;
 
-    [Header("Visuals")]
+    [Header("Melee Settings")]
+    [Range(0f, 360f)]
+    public float attackAngle = 360f;
+    public float attackRadius = 4f;
+
+    [Header("Prefab")]
     public GameObject abilityPrefab;
-    public Sprite abilityIcon;
 }
