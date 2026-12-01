@@ -722,8 +722,8 @@ Transform:
   m_GameObject: {fileID: 42241369}
   serializedVersion: 2
   m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
-  m_LocalPosition: {x: 44.26, y: -5.1973763, z: 0.3}
-  m_LocalScale: {x: 1.9818, y: 1, z: 2.569446}
+  m_LocalPosition: {x: 44.26, y: -5.1973763, z: -9.7}
+  m_LocalScale: {x: 1.9818, y: 1, z: 1.9914998}
   m_ConstrainProportionsScale: 0
   m_Children: []
   m_Father: {fileID: 2114818347}
@@ -1285,8 +1285,8 @@ Transform:
   m_GameObject: {fileID: 121084064}
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: -127.51, y: -8.720938, z: -28.429998}
-  m_LocalScale: {x: 0.65117, y: 1, z: 1}
+  m_LocalPosition: {x: -127.51, y: -10.34, z: -28.429998}
+  m_LocalScale: {x: 0.65117, y: 0.29601, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
   m_Father: {fileID: 1866425797}
@@ -18214,7 +18214,7 @@ MonoBehaviour:
   m_OverrideVoxelSize: 0
   m_VoxelSize: 0.16666667
   m_MinRegionArea: 2
-  m_NavMeshData: {fileID: 23800000, guid: 405dca73f5ac94f4d8bde3684dc9a76b, type: 2}
+  m_NavMeshData: {fileID: 23800000, guid: 7952f57abdaa15449b8f62c4a5539118, type: 2}
   m_BuildHeightMesh: 0
 --- !u!4 &841551555
 Transform:
@@ -24358,8 +24358,8 @@ Transform:
   m_GameObject: {fileID: 1155853458}
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: -88.73, y: -8.720938, z: -28.429998}
-  m_LocalScale: {x: 0.65117, y: 1, z: 1}
+  m_LocalPosition: {x: -88.73, y: -10.34, z: -28.429998}
+  m_LocalScale: {x: 0.65117, y: 0.29601, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
   m_Father: {fileID: 1866425797}
@@ -30616,8 +30616,8 @@ Transform:
   m_GameObject: {fileID: 1375642873}
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: -31.418552, y: 3.7736988, z: -32.150826}
-  m_LocalScale: {x: 1, y: 1.1477, z: 1}
+  m_LocalPosition: {x: -31.418552, y: 1.83, z: -32.150826}
+  m_LocalScale: {x: 1, y: 0.58101165, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
   m_Father: {fileID: 0}
