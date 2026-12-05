@@ -22133,6 +22133,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::PlayerHealth
   maxHealth: 100
+  baseHealthRegen: 1
   healthBar: {fileID: 98627924}
   gameOver: {fileID: 1307558021}
 --- !u!114 &1056780710
@@ -22186,6 +22187,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::AbilityController
   abilityLibrary: {fileID: 11400000, guid: 45bc637b331be274ba68a0470e2cb0ca, type: 2}
+  playerMana: {fileID: 1056780714}
 --- !u!114 &1056780714
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -22199,6 +22201,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::PlayerMana
   maxMana: 50
+  baseManaRegen: 1
 --- !u!1 &1066146891
 GameObject:
   m_ObjectHideFlags: 0

@@ -1,12 +1,12 @@
-
-
 using UnityEngine;
 using UnityEngine.InputSystem;
+using System.Collections.Generic;
 
 public class AbilityController : MonoBehaviour
 {
     [Header("Ability Setup")]
     public AbilityLibrary abilityLibrary;
+    public PlayerMana playerMana;
 
     private float[] cooldownTimers;
 
@@ -15,6 +15,13 @@ public class AbilityController : MonoBehaviour
         if (abilityLibrary == null)
         {
             Debug.LogError("AbilityController: Ability Library is missing!");
+            enabled = false;
+            return;
+        }
+
+        if (playerMana == null)
+        {
+            Debug.LogError("AbilityController: Player Mana is missing!");
             enabled = false;
             return;
         }
@@ -49,10 +56,11 @@ public class AbilityController : MonoBehaviour
 
     public void UseAbility(int abilityIndex)
     {
-        if (abilityLibrary == null)
+        if (abilityLibrary == null || playerMana == null)
             return;
 
-        if (abilityIndex < 0 || abilityIndex >= abilityLibrary.abilities.Length)
+        if (abilityIndex < 0 ||
+            abilityIndex >= abilityLibrary.abilities.Length)
             return;
 
         AbilityData ability = abilityLibrary.abilities[abilityIndex];
@@ -67,6 +75,13 @@ public class AbilityController : MonoBehaviour
             return;
         }
 
+        // Check and spend mana.
+        if (!playerMana.UseMana(Mathf.CeilToInt(ability.manaCost)))
+        {
+            Debug.Log("Not enough mana to use " + ability.abilityName);
+            return;
+        }
+
         // Execute the selected ability.
         switch (ability.abilityType)
         {
@@ -75,7 +90,7 @@ public class AbilityController : MonoBehaviour
                 break;
 
             case AbilityType.Projectile:
-                Debug.Log("Projectile ability is not implemented yet.");
+                UseProjectileAbility(ability);
                 break;
 
             case AbilityType.Healing:
@@ -94,6 +109,7 @@ public class AbilityController : MonoBehaviour
         cooldownTimers[abilityIndex] = Time.time + ability.cooldown;
     }
 
+
     private void UseMeleeAbility(AbilityData ability)
     {
         Vector3 forward = transform.forward;
@@ -105,11 +121,19 @@ public class AbilityController : MonoBehaviour
             ability.attackRadius
         );
 
+        // Keep track of enemies already damaged by this ability.
+        HashSet<EnemyHealth> hitEnemies = new HashSet<EnemyHealth>();
+
         foreach (Collider hit in hits)
         {
             EnemyHealth enemy = hit.GetComponentInParent<EnemyHealth>();
 
+            // Ignore objects without EnemyHealth.
             if (enemy == null)
+                continue;
+
+            // Ignore enemies we've already hit.
+            if (hitEnemies.Contains(enemy))
                 continue;
 
             Vector3 direction = enemy.transform.position - transform.position;
@@ -123,9 +147,45 @@ public class AbilityController : MonoBehaviour
             if (angle > ability.attackAngle / 2f)
                 continue;
 
+            // Record the enemy before applying damage.
+            hitEnemies.Add(enemy);
+
             enemy.TakeDamage(ability.damage);
         }
 
         Debug.Log("Used ability: " + ability.abilityName);
+    }
+
+    private void UseProjectileAbility(AbilityData ability)
+    {
+        if (ability.abilityPrefab == null)
+        {
+            Debug.LogWarning("Projectile prefab is missing!");
+            return;
+        }
+
+        GameObject projectileObject = Instantiate(
+            ability.abilityPrefab,
+            transform.position + transform.forward,
+            transform.rotation
+        );
+
+        AbilityProjectile projectile =
+            projectileObject.GetComponent<AbilityProjectile>();
+
+        if (projectile == null)
+        {
+            Debug.LogError("Projectile prefab is missing AbilityProjectile!");
+            Destroy(projectileObject);
+            return;
+        }
+
+        projectile.Initialise(
+            ability.damage,
+            gameObject,
+            ability.range,
+            ability.projectileSpeed,
+            ability.projectilePierces
+        );
     }
 }

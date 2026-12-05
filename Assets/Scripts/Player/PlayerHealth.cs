@@ -1,11 +1,12 @@
+
 using UnityEngine;
 using UnityEngine.UI;
+using System;
 
 public class PlayerHealth : MonoBehaviour
-
 {
-    //Creates an observer pattern for the health bar to listen for changes in the player's health
-    public event System.Action<int, int> OnHealthChanged;
+    // Observer event for the health bar.
+    public event Action<int, int> OnHealthChanged;
 
     [Header("Health")]
     public int maxHealth = 100;
@@ -14,8 +15,16 @@ public class PlayerHealth : MonoBehaviour
 
     public int CurrentHealth => currentHealth;
 
-    //Checks if the player is dead or not, and allows other scripts to access this information
     public bool IsDead { get; private set; } = false;
+
+    [Header("Health Regeneration")]
+    [Min(0f)]
+    public float baseHealthRegen = 1f;
+
+    private float bonusHealthRegen = 0f;
+    private float regenAccumulator = 0f;
+
+    public float TotalHealthRegen => baseHealthRegen + bonusHealthRegen;
 
     [Header("Health Bar")]
     public Slider healthBar;
@@ -23,23 +32,54 @@ public class PlayerHealth : MonoBehaviour
     [Header("Game Over")]
     public GameOver gameOver;
 
-    void Start()
+    private void Start()
     {
-            currentHealth = maxHealth;
+        currentHealth = maxHealth;
 
-            OnHealthChanged?.Invoke(currentHealth, maxHealth);
-
+        OnHealthChanged?.Invoke(currentHealth, maxHealth);
     }
-    //controls the damage taken by the player, and prevents taking damage if the player is dead
+
+    private void Update()
+    {
+        RegenerateHealth();
+    }
+
+    private void RegenerateHealth()
+    {
+        if (IsDead || currentHealth >= maxHealth)
+        {
+            regenAccumulator = 0f;
+            return;
+        }
+
+        if (TotalHealthRegen <= 0f)
+            return;
+
+        // Accumulate health regeneration over time.
+        regenAccumulator += TotalHealthRegen * Time.deltaTime;
+
+        // Only restore whole health points.
+        int healthToRestore = Mathf.FloorToInt(regenAccumulator);
+
+        if (healthToRestore <= 0)
+            return;
+
+        regenAccumulator -= healthToRestore;
+
+        Heal(healthToRestore);
+    }
+
+    // Controls damage taken by the player.
     public void TakeDamage(int damage)
     {
-        currentHealth -= damage;
+        if (IsDead)
+            return;
 
+        currentHealth -= damage;
         currentHealth = Mathf.Clamp(currentHealth, 0, maxHealth);
 
         OnHealthChanged?.Invoke(currentHealth, maxHealth);
 
-        //debug
         Debug.Log("Player took " + damage + " damage!");
 
         if (currentHealth <= 0)
@@ -47,7 +87,8 @@ public class PlayerHealth : MonoBehaviour
             Die();
         }
     }
-    //controls the healing of the player, and prevents healing if the player is dead
+
+    // Controls healing and prevents healing if the player is dead.
     public void Heal(int amount)
     {
         if (IsDead)
@@ -59,10 +100,24 @@ public class PlayerHealth : MonoBehaviour
 
         Debug.Log("Player healed for " + amount);
     }
-    //obvious, player dies and triggers the game over screen, also sets the IsDead property to true
-    void Die()
+
+    // Adds health regeneration from equipment or other sources.
+    public void AddHealthRegenBonus(float amount)
+    {
+        bonusHealthRegen += amount;
+    }
+
+    // Removes a previously applied regeneration bonus.
+    public void RemoveHealthRegenBonus(float amount)
+    {
+        bonusHealthRegen -= amount;
+        bonusHealthRegen = Mathf.Max(0f, bonusHealthRegen);
+    }
+
+    private void Die()
     {
         IsDead = true;
+
         Debug.Log("Player died!");
 
         if (GameManager.Instance != null)

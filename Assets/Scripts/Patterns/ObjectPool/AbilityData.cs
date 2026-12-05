@@ -32,6 +32,10 @@ public class AbilityData : ScriptableObject
     public float attackAngle = 360f;
     public float attackRadius = 4f;
 
+    [Header("Projectile Settings")]
+    public bool projectilePierces = false;
+    public float projectileSpeed = 12f;
+
     [Header("Prefab")]
     public GameObject abilityPrefab;
 }
