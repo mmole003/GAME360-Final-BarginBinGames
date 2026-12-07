@@ -1,5 +1,5 @@
 
-public interface Interactable
+public interface Interactables
 {
     void Interact();
 

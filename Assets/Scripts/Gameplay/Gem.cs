@@ -1,18 +1,21 @@
 using UnityEngine;
 
-public class Gem : MonoBehaviour
+public class Gem : MonoBehaviour, Interactables
 {
     public int gemValue = 1;
 
-
-    //Tells when the player collides with a game object
-    private void OnTriggerEnter(Collider other)
+    public void Interact()
     {
-        if (other.CompareTag("Player"))
+        if (GemManager.Instance != null)
         {
             GemManager.Instance.CollectGem(gemValue);
-
-            Destroy(gameObject);
         }
+
+        Destroy(gameObject);
+    }
+
+    public string GetInteractionPrompt()
+    {
+        return "Pick Up";
     }
 }

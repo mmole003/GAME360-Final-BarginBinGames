@@ -1,6 +1,6 @@
 using UnityEngine;
 
-public class NPCInteraction : MonoBehaviour, Interactable
+public class NPCInteraction : MonoBehaviour, Interactables
 {
     public string interactionPrompt = "Talk";
 
