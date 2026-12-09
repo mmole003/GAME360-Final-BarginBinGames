@@ -118,4 +118,10 @@ The background music is not royalty free and it is from Capcom's Dragon's Dogma,
 
 All other sounds and audios were from pixabay and are royalty free to use.
 
-##Post Mortem 
+## Post Mortem 
+
+What Worked: What worked was working by myself, I had a lot of flexibility and was able to get work done without relying on others. The ability scriptable object was the best work I did and made making my abilities really easy. I really liked making my own models and textures as well, I felt I was able to apply a lot of my skills and know how.
+
+What Didn't: My plans for a boss and companion system. Since I was the only member on my team and I kept having personal problems pop up it meant work slowed down a lot and I could not complete everything I wanted to. I also probably spent too much time making models, textures, as well as rigging instead of simpler place holders without textures and ignoring custom rigging and animation.
+
+What I would add next: I want to add the cut content of companions and a boss, they're really doable and I already have a lot of the groundwork laid out, it just needs to be finished. 
