@@ -1,4 +1,5 @@
 
+
 using System.Collections;
 using System.Collections.Generic;
 using UnityEngine;
@@ -13,6 +14,10 @@ public class SwordAttack : MonoBehaviour
 
     [Header("References")]
     public Collider swordHitbox;
+
+    [Header("Audio")]
+    public AudioSource audioSource;
+    public AudioClip swingSound;
 
     private bool isAttacking = false;
     public bool IsAttacking => isAttacking;
@@ -38,12 +43,12 @@ public class SwordAttack : MonoBehaviour
 
     void Update()
     {
-
         if (GameManager.Instance != null &&
-    GameManager.Instance.CurrentState != GameManager.GameState.Playing)
+            GameManager.Instance.CurrentState != GameManager.GameState.Playing)
         {
             return;
         }
+
         if (Mouse.current != null &&
             Mouse.current.leftButton.wasPressedThisFrame &&
             !isAttacking)
@@ -64,6 +69,12 @@ public class SwordAttack : MonoBehaviour
         isAttacking = true;
         hitEnemies.Clear();
         swordHitbox.enabled = true;
+
+        // Play sword swing sound.
+        if (audioSource != null && swingSound != null)
+        {
+            audioSource.PlayOneShot(swingSound);
+        }
 
         float elapsed = 0f;
 

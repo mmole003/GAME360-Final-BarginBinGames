@@ -21,6 +21,8 @@ MonoBehaviour:
   cooldown: 6
   range: 2
   manaCost: 10
+  abilitySound: {fileID: 8300000, guid: 6fede3e082a42e24da74a99c79d7e731, type: 3}
+  healAmount: 25
   attackAngle: 360
   attackRadius: 4
   projectilePierces: 0
