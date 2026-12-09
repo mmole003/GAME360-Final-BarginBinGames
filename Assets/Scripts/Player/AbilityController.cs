@@ -1,3 +1,4 @@
+
 using UnityEngine;
 using UnityEngine.InputSystem;
 using System.Collections.Generic;
@@ -68,21 +69,18 @@ public class AbilityController : MonoBehaviour
         if (ability == null)
             return;
 
-        // Check cooldown.
-        if (cooldownTimers[abilityIndex] > Time.time)
+        if (IsOnCooldown(abilityIndex))
         {
             Debug.Log(ability.abilityName + " is on cooldown!");
             return;
         }
 
-        // Check and spend mana.
         if (!playerMana.UseMana(Mathf.CeilToInt(ability.manaCost)))
         {
             Debug.Log("Not enough mana to use " + ability.abilityName);
             return;
         }
 
-        // Execute the selected ability.
         switch (ability.abilityType)
         {
             case AbilityType.Melee:
@@ -109,6 +107,36 @@ public class AbilityController : MonoBehaviour
         cooldownTimers[abilityIndex] = Time.time + ability.cooldown;
     }
 
+    // Returns whether an ability is currently on cooldown.
+    public bool IsOnCooldown(int abilityIndex)
+    {
+        if (cooldownTimers == null ||
+            abilityIndex < 0 ||
+            abilityIndex >= cooldownTimers.Length)
+            return false;
+
+        return cooldownTimers[abilityIndex] > Time.time;
+    }
+
+    // Returns the remaining cooldown time.
+    public float GetRemainingCooldown(int abilityIndex)
+    {
+        if (!IsOnCooldown(abilityIndex))
+            return 0f;
+
+        return cooldownTimers[abilityIndex] - Time.time;
+    }
+
+    // Returns the ability assigned to a particular slot.
+    public AbilityData GetAbility(int abilityIndex)
+    {
+        if (abilityLibrary == null ||
+            abilityIndex < 0 ||
+            abilityIndex >= abilityLibrary.abilities.Length)
+            return null;
+
+        return abilityLibrary.abilities[abilityIndex];
+    }
 
     private void UseMeleeAbility(AbilityData ability)
     {
@@ -121,18 +149,15 @@ public class AbilityController : MonoBehaviour
             ability.attackRadius
         );
 
-        // Keep track of enemies already damaged by this ability.
         HashSet<EnemyHealth> hitEnemies = new HashSet<EnemyHealth>();
 
         foreach (Collider hit in hits)
         {
             EnemyHealth enemy = hit.GetComponentInParent<EnemyHealth>();
 
-            // Ignore objects without EnemyHealth.
             if (enemy == null)
                 continue;
 
-            // Ignore enemies we've already hit.
             if (hitEnemies.Contains(enemy))
                 continue;
 
@@ -147,7 +172,6 @@ public class AbilityController : MonoBehaviour
             if (angle > ability.attackAngle / 2f)
                 continue;
 
-            // Record the enemy before applying damage.
             hitEnemies.Add(enemy);
 
             enemy.TakeDamage(ability.damage);
