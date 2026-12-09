@@ -1,4 +1,3 @@
-
 using UnityEngine;
 using UnityEngine.InputSystem;
 using System.Collections.Generic;
@@ -9,7 +8,13 @@ public class AbilityController : MonoBehaviour
     public AbilityLibrary abilityLibrary;
     public PlayerMana playerMana;
 
+    [Header("Healing Setup")]
+    public PlayerHealth playerHealth;
+
     private float[] cooldownTimers;
+
+    [Header("Audio")]
+    public AudioSource abilityAudioSource;
 
     private void Start()
     {
@@ -81,6 +86,11 @@ public class AbilityController : MonoBehaviour
             return;
         }
 
+        if (abilityAudioSource != null && ability.abilitySound != null)
+        {
+            abilityAudioSource.PlayOneShot(ability.abilitySound);
+        }
+
         switch (ability.abilityType)
         {
             case AbilityType.Melee:
@@ -92,7 +102,7 @@ public class AbilityController : MonoBehaviour
                 break;
 
             case AbilityType.Healing:
-                Debug.Log("Healing ability is not implemented yet.");
+                UseHealingAbility(ability);
                 break;
 
             case AbilityType.Buff:
@@ -107,7 +117,20 @@ public class AbilityController : MonoBehaviour
         cooldownTimers[abilityIndex] = Time.time + ability.cooldown;
     }
 
-    // Returns whether an ability is currently on cooldown.
+    // Restores the player's health.
+    private void UseHealingAbility(AbilityData ability)
+    {
+        if (playerHealth == null)
+        {
+            Debug.LogError("AbilityController: Player Health is missing!");
+            return;
+        }
+
+        playerHealth.Heal(ability.healAmount);
+
+        Debug.Log("Used healing ability: " + ability.abilityName);
+    }
+
     public bool IsOnCooldown(int abilityIndex)
     {
         if (cooldownTimers == null ||
@@ -118,7 +141,6 @@ public class AbilityController : MonoBehaviour
         return cooldownTimers[abilityIndex] > Time.time;
     }
 
-    // Returns the remaining cooldown time.
     public float GetRemainingCooldown(int abilityIndex)
     {
         if (!IsOnCooldown(abilityIndex))
@@ -127,7 +149,6 @@ public class AbilityController : MonoBehaviour
         return cooldownTimers[abilityIndex] - Time.time;
     }
 
-    // Returns the ability assigned to a particular slot.
     public AbilityData GetAbility(int abilityIndex)
     {
         if (abilityLibrary == null ||

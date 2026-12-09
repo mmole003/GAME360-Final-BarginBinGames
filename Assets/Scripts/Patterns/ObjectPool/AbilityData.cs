@@ -1,5 +1,3 @@
-
-
 using UnityEngine;
 
 public enum AbilityType
@@ -18,7 +16,6 @@ public class AbilityData : ScriptableObject
     public string abilityName;
     [TextArea] public string description;
     public Sprite abilityIcon;
-    public AudioClip abilitySound;
 
     [Header("Ability Behaviour")]
     public AbilityType abilityType;
@@ -28,6 +25,12 @@ public class AbilityData : ScriptableObject
     public float cooldown = 3f;
     public float range = 5f;
     public float manaCost = 0f;
+
+    [Header("Audio")]
+    public AudioClip abilitySound;
+
+    [Header("Healing Settings")]
+    public int healAmount = 25;
 
     [Header("Melee Settings")]
     [Range(0f, 360f)]
