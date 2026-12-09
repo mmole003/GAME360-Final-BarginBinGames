@@ -1,4 +1,5 @@
 
+
 using UnityEngine;
 
 public enum AbilityType
@@ -17,6 +18,7 @@ public class AbilityData : ScriptableObject
     public string abilityName;
     [TextArea] public string description;
     public Sprite abilityIcon;
+    public AudioClip abilitySound;
 
     [Header("Ability Behaviour")]
     public AbilityType abilityType;

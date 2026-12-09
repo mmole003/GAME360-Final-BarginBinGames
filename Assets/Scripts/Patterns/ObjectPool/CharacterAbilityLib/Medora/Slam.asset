@@ -15,7 +15,7 @@ MonoBehaviour:
   abilityName: Slam
   description: Slam your weapon down, sending a shockwave that deals damage in a
     close range aoe
-  abilityIcon: {fileID: 0}
+  abilityIcon: {fileID: 21300000, guid: 6565d533dc59c5e4c8a75c778acc502b, type: 3}
   abilityType: 0
   damage: 5
   cooldown: 6
@@ -23,4 +23,6 @@ MonoBehaviour:
   manaCost: 10
   attackAngle: 360
   attackRadius: 4
+  projectilePierces: 0
+  projectileSpeed: 12
   abilityPrefab: {fileID: 0}

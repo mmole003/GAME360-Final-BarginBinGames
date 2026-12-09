@@ -15,7 +15,7 @@ MonoBehaviour:
   abilityName: Roar
   description: Let out a fierce roar that pulls the attention of nearby enemies,
     does some damage
-  abilityIcon: {fileID: 0}
+  abilityIcon: {fileID: 21300000, guid: e6a9eac2f5c4a3e4eb56dee466f935f5, type: 3}
   abilityType: 0
   damage: 1
   cooldown: 10
@@ -23,4 +23,6 @@ MonoBehaviour:
   manaCost: 20
   attackAngle: 360
   attackRadius: 4
+  projectilePierces: 0
+  projectileSpeed: 12
   abilityPrefab: {fileID: 0}

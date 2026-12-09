@@ -1,4 +1,5 @@
 
+
 using UnityEngine;
 using UnityEngine.InputSystem;
 
@@ -74,10 +75,11 @@ public class PlayerController : MonoBehaviour
     private void Update()
     {
         if (GameManager.Instance != null &&
-    GameManager.Instance.CurrentState != GameManager.GameState.Playing)
+            GameManager.Instance.CurrentState != GameManager.GameState.Playing)
         {
             return;
         }
+
         // Death always takes priority over every other state.
         if (playerHealth != null && playerHealth.IsDead)
         {
@@ -109,8 +111,6 @@ public class PlayerController : MonoBehaviour
             return;
         }
 
-        // Only forward/backward input counts as walking.
-        // A/D can still rotate the player while Idle.
         if (IsWalkingInputPressed())
         {
             SwitchTo(PlayerState.Walking);
@@ -144,23 +144,19 @@ public class PlayerController : MonoBehaviour
                 moveInput.x = 1f;
         }
 
-        // Move forward and backward relative to the player.
+        // Prevent diagonal movement from being faster.
+        moveInput = Vector2.ClampMagnitude(moveInput, 1f);
+
+        // Move relative to the direction the character is facing.
         Vector3 movement =
-            transform.forward * moveInput.y * speed * Time.fixedDeltaTime;
+            (transform.forward * moveInput.y) +
+            (transform.right * moveInput.x);
+
+        movement *= speed * Time.fixedDeltaTime;
 
         rb.MovePosition(rb.position + movement);
 
-        // Preserve the original keyboard turning behavior.
-        float turnDirection = moveInput.x;
-
-        if (moveInput.y < 0)
-            turnDirection = -turnDirection;
-
-        float keyboardTurnDegrees =
-            turnDirection * rotationSpeed * Time.fixedDeltaTime;
-
-        yaw += keyboardTurnDegrees;
-
+        // Rotate using the mouse-controlled yaw.
         Quaternion targetRotation = Quaternion.Euler(0f, yaw, 0f);
         rb.MoveRotation(targetRotation);
     }
@@ -203,6 +199,10 @@ public class PlayerController : MonoBehaviour
         return keyboard.wKey.isPressed ||
                keyboard.upArrowKey.isPressed ||
                keyboard.sKey.isPressed ||
-               keyboard.downArrowKey.isPressed;
+               keyboard.downArrowKey.isPressed ||
+               keyboard.aKey.isPressed ||
+               keyboard.leftArrowKey.isPressed ||
+               keyboard.dKey.isPressed ||
+               keyboard.rightArrowKey.isPressed;
     }
 }

@@ -1,3 +1,4 @@
+
 using System;
 using UnityEngine;
 using UnityEngine.InputSystem;
@@ -10,7 +11,8 @@ public class GameManager : MonoBehaviour
     {
         Playing,
         Paused,
-        GameOver
+        GameOver,
+        LevelComplete
     }
 
     public GameState CurrentState { get; private set; }
@@ -20,6 +22,7 @@ public class GameManager : MonoBehaviour
     [Header("Menu References")]
     public PauseMenu pauseMenu;
     public GameOver gameOverMenu;
+    public LevelCompleteUI levelCompleteMenu;
 
     private void Awake()
     {
@@ -74,10 +77,19 @@ public class GameManager : MonoBehaviour
 
     public void TriggerGameOver()
     {
-        if (CurrentState == GameState.GameOver)
+        if (CurrentState == GameState.GameOver ||
+            CurrentState == GameState.LevelComplete)
             return;
 
         ChangeState(GameState.GameOver);
+    }
+
+    public void TriggerLevelComplete()
+    {
+        if (CurrentState != GameState.Playing)
+            return;
+
+        ChangeState(GameState.LevelComplete);
     }
 
     private void ChangeState(GameState newState)
@@ -104,6 +116,9 @@ public class GameManager : MonoBehaviour
                 if (gameOverMenu != null)
                     gameOverMenu.HideMenu();
 
+                if (levelCompleteMenu != null)
+                    levelCompleteMenu.HideMenu();
+
                 UnityEngine.Cursor.visible = false;
                 UnityEngine.Cursor.lockState = CursorLockMode.Locked;
                 break;
@@ -113,6 +128,12 @@ public class GameManager : MonoBehaviour
 
                 if (pauseMenu != null)
                     pauseMenu.ShowMenu();
+
+                if (gameOverMenu != null)
+                    gameOverMenu.HideMenu();
+
+                if (levelCompleteMenu != null)
+                    levelCompleteMenu.HideMenu();
 
                 UnityEngine.Cursor.visible = true;
                 UnityEngine.Cursor.lockState = CursorLockMode.None;
@@ -126,6 +147,25 @@ public class GameManager : MonoBehaviour
 
                 if (gameOverMenu != null)
                     gameOverMenu.ShowGameOver();
+
+                if (levelCompleteMenu != null)
+                    levelCompleteMenu.HideMenu();
+
+                UnityEngine.Cursor.visible = true;
+                UnityEngine.Cursor.lockState = CursorLockMode.None;
+                break;
+
+            case GameState.LevelComplete:
+                Time.timeScale = 0f;
+
+                if (pauseMenu != null)
+                    pauseMenu.HideMenu();
+
+                if (gameOverMenu != null)
+                    gameOverMenu.HideMenu();
+
+                if (levelCompleteMenu != null)
+                    levelCompleteMenu.ShowMenu();
 
                 UnityEngine.Cursor.visible = true;
                 UnityEngine.Cursor.lockState = CursorLockMode.None;
