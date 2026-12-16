@@ -1,4 +1,5 @@
 
+
 using System.Collections;
 using UnityEngine;
 using UnityEngine.AI;
@@ -11,6 +12,10 @@ public class EnemyHealth : MonoBehaviour
 
     [Header("Hit Flash")]
     public float flashDuration = 0.1f;
+
+    [Header("Audio")]
+    public AudioSource audioSource;
+    public AudioClip hitSound;
 
     private int currentHealth;
 
@@ -66,6 +71,12 @@ public class EnemyHealth : MonoBehaviour
         currentHealth -= damage;
 
         Debug.Log(enemyData.enemyName + " took " + damage + " damage! Remaining health: " + currentHealth);
+
+        // Play hit sound
+        if (audioSource != null && hitSound != null)
+        {
+            audioSource.PlayOneShot(hitSound);
+        }
 
         // Flash white
         StartCoroutine(FlashWhite());
