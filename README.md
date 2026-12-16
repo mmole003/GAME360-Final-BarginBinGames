@@ -117,6 +117,13 @@ Additional help was given by Morgan the Game Design code tutor who helped me cle
 [Molen GDD (1).pdf](https://github.com/user-attachments/files/36414323/Molen.GDD.1.pdf)
 
 ## Screenshots
+<img width="818" height="457" alt="image" src="https://github.com/user-attachments/assets/7d3cd2a6-4b9a-4604-b247-2767a235eca9" />
+
+<img width="807" height="455" alt="image" src="https://github.com/user-attachments/assets/ced0b2b7-7a96-471c-86c5-cbd98e71f9e5" />
+
+<img width="817" height="462" alt="image" src="https://github.com/user-attachments/assets/dc36ac9c-d5d0-4cc9-82bf-c8cfa03fe618" />
+
+
 
 ## Credit
 The background music is royalty free from Pixabay and by Alex-Morgan, https://pixabay.com/music/search/temple/
