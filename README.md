@@ -113,10 +113,15 @@ https://www.youtube.com/watch?v=EQHdi5rX5fs&t=3915s
 Additional help was given by Morgan the Game Design code tutor who helped me clean up my code and assisted me in writing my scripts, specifically the initial interaction system with Interactables.cs and InteractionController.cs
 
 
-## Credit
-The background music is not royalty free and it is from Capcom's Dragon's Dogma, titled Bluemoon Tower, I did not make it nor own it, it is purely placeholder for the style of music I want in my game. Link to where I ripped the audio - https://www.youtube.com/watch?v=llfi10pCsgA
+## GDD PDF
+[Molen GDD (1).pdf](https://github.com/user-attachments/files/36414323/Molen.GDD.1.pdf)
 
-All other sounds and audios were from pixabay and are royalty free to use.
+## Screenshots
+
+## Credit
+The background music is royalty free from Pixabay and by Alex-Morgan, https://pixabay.com/music/search/temple/
+
+All sound effects and audios were from pixabay and are royalty free to use.
 
 ## Post Mortem 
 
