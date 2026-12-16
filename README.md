@@ -113,9 +113,27 @@ https://www.youtube.com/watch?v=EQHdi5rX5fs&t=3915s
 Additional help was given by Morgan the Game Design code tutor who helped me clean up my code and assisted me in writing my scripts, specifically the initial interaction system with Interactables.cs and InteractionController.cs
 
 
+## GDD PDF
+[Molen GDD (1).pdf](https://github.com/user-attachments/files/36414323/Molen.GDD.1.pdf)
+
+## Screenshots
+<img width="818" height="457" alt="image" src="https://github.com/user-attachments/assets/7d3cd2a6-4b9a-4604-b247-2767a235eca9" />
+
+<img width="807" height="455" alt="image" src="https://github.com/user-attachments/assets/ced0b2b7-7a96-471c-86c5-cbd98e71f9e5" />
+
+<img width="817" height="462" alt="image" src="https://github.com/user-attachments/assets/dc36ac9c-d5d0-4cc9-82bf-c8cfa03fe618" />
+
+
+
 ## Credit
-The background music is not royalty free and it is from Capcom's Dragon's Dogma, titled Bluemoon Tower, I did not make it nor own it, it is purely placeholder for the style of music I want in my game. Link to where I ripped the audio - https://www.youtube.com/watch?v=llfi10pCsgA
+The background music is royalty free from Pixabay and by Alex-Morgan, https://pixabay.com/music/search/temple/
 
-All other sounds and audios were from pixabay and are royalty free to use.
+All sound effects and audios were from pixabay and are royalty free to use.
 
-##Post Mortem 
+## Post Mortem 
+
+What Worked: What worked was working by myself, I had a lot of flexibility and was able to get work done without relying on others. The ability scriptable object was the best work I did and made making my abilities really easy. I really liked making my own models and textures as well, I felt I was able to apply a lot of my skills and know how.
+
+What Didn't: My plans for a boss and companion system. Since I was the only member on my team and I kept having personal problems pop up it meant work slowed down a lot and I could not complete everything I wanted to. I also probably spent too much time making models, textures, as well as rigging instead of simpler place holders without textures and ignoring custom rigging and animation.
+
+What I would add next: I want to add the cut content of companions and a boss, they're really doable and I already have a lot of the groundwork laid out, it just needs to be finished. 
